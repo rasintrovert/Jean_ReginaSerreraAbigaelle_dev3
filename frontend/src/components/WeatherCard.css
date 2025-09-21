@@ -1,0 +1,369 @@
+.weather-app {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.8s ease-out;
+  margin: 10px auto;
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: rgba(128, 128, 128, 0.45);
+  backdrop-filter: blur(10px);
+  color: white;
+  position: relative;
+  z-index: 10;
+}
+
+.city-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.current-time {
+  font-size: 14px;
+  opacity: 0.9;
+  margin: 0;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.weather-main-card {
+  background: linear-gradient(135deg, #531cb2bc 0%, #4a5568 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  min-height: 231px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30px;
+  border-radius: 8px;
+}
+
+.weather-main-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><defs><radialGradient id="cloud" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(255,255,255,0.18)"/><stop offset="50%" stop-color="rgba(255,255,255,0.09)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></radialGradient></defs><circle cx="50" cy="60" r="35" fill="url(%23cloud)"/><circle cx="100" cy="50" r="40" fill="url(%23cloud)"/><circle cx="150" cy="60" r="38" fill="url(%23cloud)"/><circle cx="200" cy="50" r="36" fill="url(%23cloud)"/><circle cx="250" cy="60" r="34" fill="url(%23cloud)"/><circle cx="30" cy="100" r="30" fill="url(%23cloud)"/><circle cx="80" cy="110" r="35" fill="url(%23cloud)"/><circle cx="130" cy="100" r="33" fill="url(%23cloud)"/><circle cx="180" cy="110" r="31" fill="url(%23cloud)"/><circle cx="230" cy="100" r="29" fill="url(%23cloud)"/><circle cx="280" cy="110" r="27" fill="url(%23cloud)"/></svg>') repeat;
+  opacity: 0.7;
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.weather-hero {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 30px 30px 20px 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.weather-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+}
+
+.temperature-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.main-temp {
+  font-size: 130px;
+  line-height: 1;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.weather-condition {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.condition-text {
+  font-size: 30px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  color: white;
+}
+
+.day-night-temps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 30px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  color: white;
+}
+
+.separator {
+  font-weight: 300;
+}
+
+.weather-alerts {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.alert-button {
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+.alert-button:hover {
+  background: rgba(0, 0, 0, 0.7);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.alert-icon {
+  background: #ff6b35;
+  color: white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.alert-text {
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.alert-more {
+  font-size: 10px;
+  opacity: 0.9;
+  margin-left: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.weather-details-card {
+  background: white;
+  border-radius: 8px;
+  padding: 25px 25px 0px 25px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  position: relative;
+  margin-top: -20px;
+  z-index: 5;
+}
+
+.details-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.feels-like-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(to right, transparent 50.5%, #e2e8f0 50%) 1;
+}
+
+.feels-like-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.feels-like-label {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.feels-like-temp {
+  font-size: 48px;
+  font-weight: 700;
+  color: #222;
+  line-height: 1;
+}
+
+/* Arc solaire */
+.sunarc-container {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sunarc-times {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.sunarc-time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sunarc-icon {
+  font-size: 16px;
+}
+
+
+.sun {
+  transition: all 1s linear;
+}
+
+
+@media (max-width: 768px) {
+  .weather-hero {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .weather-main-content {
+    align-items: center;
+  }
+
+  .temperature-section {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .main-temp {
+    font-size: 64px;
+  }
+
+  .weather-alerts {
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .feels-like-section {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .sunarc-container {
+    width: 100%;
+    align-items: center;
+  }
+
+  .sunarc-times {
+    justify-content: center;
+    gap: 20px;
+    font-size: 12px;
+  }
+
+  .sun-arc {
+    width: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .weather-header {
+    padding: 12px 20px;
+  }
+
+  .city-name {
+    font-size: 16px;
+  }
+
+  .current-time {
+    font-size: 12px;
+  }
+
+  .weather-hero {
+    padding: 20px;
+  }
+
+  .main-temp {
+    font-size: 48px;
+  }
+
+  .condition-text {
+    font-size: 14px;
+  }
+
+  .day-night-temps {
+    font-size: 12px;
+  }
+
+  .weather-details-card {
+    padding: 20px;
+    margin-top: -10px;
+  }
+
+  .details-title {
+    font-size: 18px;
+  }
+
+  .feels-like-temp {
+    font-size: 36px;
+  }
+
+  .alert-button {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .alert-text {
+    font-size: 9px;
+  }
+
+  .alert-more {
+    font-size: 8px;
+  }
+
+  .sunarc-times {
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+  }
+}
